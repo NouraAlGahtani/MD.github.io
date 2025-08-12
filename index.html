@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barn's Coffee Booth — Mood Picker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="./coffee Favicon.png">
+
+  
+</head>
+<body>
+  <div class="app">
+    <header class="header glass">
+      <div class="brand">
+        <div class="logo">☕️</div>
+        <div class="titles">
+          <h1>Barn's Coffee Booth</h1>
+          <p class="subtitle">mood → perfect coffee</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="helpBtn" class="btn ghost">help</button>
+        <button id="printBtn" class="btn" disabled>🖨 print ticket</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel glass">
+        <div class="camera-area">
+          <video id="video" autoplay playsinline></video>
+          <div class="overlay">
+            <div class="dot"></div>
+            <span>live</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="snap" class="btn primary">
+            <span class="btn-label">get my coffee</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button id="retake" class="btn" disabled>retake</button>
+        </div>
+
+        <canvas id="canvas" hidden></canvas>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="results glass" aria-labelledby="resultsTitle">
+        <div class="results-head">
+          <h2 id="resultsTitle">your mood</h2>
+          <p id="moodLabel" class="badge">–</p>
+        </div>
+
+        <div id="cards" class="cards">
+          <!-- coffee cards injected here -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>built for fun • stays on your device except a single snapshot for analysis</p>
+    </footer>
+  </div>
+
+  <!-- Printable Ticket (hidden on screen, visible in print) -->
+  <section id="ticket" class="ticket" aria-hidden="true">
+    <div class="ticket-inner">
+      <header class="ticket-head">
+        <div class="ticket-brand">
+          <div class="ticket-logo">☕️</div>
+          <div class="ticket-titles">
+            <h3>Barn's Coffee — Mood Ticket</h3>
+            <p>تذكرة المزاج — بارنز كوفي</p>
+          </div>
+        </div>
+        <div class="ticket-meta">
+          <div><span>#</span><strong id="ticketId">000000</strong></div>
+          <div id="ticketTime">--</div>
+        </div>
+      </header>
+
+      <div class="ticket-body">
+        <div class="ticket-photo">
+          <img id="ticketImg" alt="captured photo" />
+        </div>
+        <div class="ticket-info">
+          <div class="row">
+            <span class="label">Mood:</span>
+            <strong id="ticketMood">—</strong>
+          </div>
+          <div class="row ar">
+            <span class="label">المزاج:</span>
+            <strong id="ticketMoodAr">—</strong>
+          </div>
+
+          <div class="row">
+            <span class="label">Recommendations:</span>
+          </div>
+          <ol id="ticketList" class="list"></ol>
+
+          <div class="row ar">
+            <span class="label">الاقتراحات:</span>
+          </div>
+          <ol id="ticketListAr" class="list ar"></ol>
+        </div>
+      </div>
+
+      <footer class="ticket-foot">
+        <p>enjoy ur drink • استمتع بمشروبك</p>
+      </footer>
+    </div>
+  </section>
+
+  <dialog id="helpDialog" class="glass">
+    <h3>how it works</h3>
+    <ol>
+      <li>allow camera access</li>
+      <li>press “get my coffee”</li>
+      <li>we detect ur mood & suggest 3 drinks</li>
+      <li>hit “print ticket” to get a photo‑booth receipt</li>
+    </ol>
+    <p class="tiny">tip: good light = better results</p>
+    <form method="dialog">
+      <button class="btn">close</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
